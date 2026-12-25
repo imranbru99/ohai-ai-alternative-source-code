@@ -33,7 +33,9 @@ var Brand = platform.Brand{
 	Nav: []platform.NavItem{
 		{Href: "/app/calendar", Label: "Calendar", Icon: "clock", Min: "viewer"}, {Href: "/app/letters", Label: "Letters", Icon: "mail", Min: "manager"}, {Href: "/app/meals", Label: "Meals", Icon: "book", Min: "viewer"}, {Href: "/app/list", Label: "Shopping list", Icon: "list", Min: "viewer"}, {Href: "/app/chores", Label: "Chores", Icon: "check", Min: "viewer"}, {Href: "/app/todos", Label: "To do", Icon: "file", Min: "viewer"}, {Href: "/app/recipes", Label: "Recipes", Icon: "folder", Min: "viewer"}, {Href: "/app/house_notes", Label: "House notes", Icon: "key", Min: "viewer"}, {Href: "/app/people", Label: "People", Icon: "users", Min: "viewer"}, {Href: "/app/house", Label: "Household", Icon: "home", Min: "manager"},
 	},
-	Metrics:   map[string]string{"letters": "letters", "questions": "questions"},
+	Metrics: map[string]string{"letters": "letters", "questions": "questions"},
+	Post: platform.Post{Title: "The Sunday quarter of an hour", Summary: "A short look ahead takes a surprising weight off the week.",
+		Body: "In many families one person knows that the gym bag has to be packed on Tuesday and that the present for Friday is still missing. That person is tired.\n\nSit down together on Sunday for fifteen minutes. Go through the days from Monday on and ask three questions for each: who is where, who drives, what has to be taken along. Write the answers where everybody can see them, and let everybody take one task.\n\nMudroom has a row for each person and a view for an old tablet on the fridge. The talk at the table is still the important part."},
 	About:     []string{"A mudroom is the room by the door where the boots, the bags and the notes from school end up. This is the same place for the things a family has to remember.", "We build it for households where one person carries the whole week in their head. The week belongs on the wall, where everybody can take a part of it."},
 	DocsIntro: "Read the family week, hand in letters and use the shopping list from your own software.",
 }
