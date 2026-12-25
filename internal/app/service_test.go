@@ -26,7 +26,13 @@ func home(t *testing.T) (*service, int64, map[string]int64) {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = a.DB.Close() })
-	s, p := &service{a: a}, map[string]int64{}
+	// the real log keeps no text, so these tests keep it themselves
+	letters := func(to, subject, body string) {
+		if _, err := a.DB.Insert("emails", Row{"recipient": to, "subject": subject, "body": body, "status": "test", "created_at": platform.Now()}); err != nil {
+			t.Error(err)
+		}
+	}
+	s, p := &service{a: a, mail: letters}, map[string]int64{}
 	ws := int64(0)
 	for _, u := range [][2]string{{"Ada", "owner"}, {"Bo", "manager"}, {"Cleo", "editor"}, {"Dan", "viewer"}} {
 		id, err := a.CreateUser(u[0], strings.ToLower(u[0])+"@x.test", "a-long-password", "user")

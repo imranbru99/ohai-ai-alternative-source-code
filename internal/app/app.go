@@ -49,13 +49,15 @@ CREATE TABLE IF NOT EXISTS sent(workspace_id INTEGER NOT NULL, user_id INTEGER N
 `
 
 type service struct {
-	a  *platform.App
-	mu sync.Mutex // guards the steps “look, then write” of lifts and chores
+	a *platform.App
+	// mail sends a private message; tests replace it to read what was sent
+	mail func(to, subject, body string)
+	mu   sync.Mutex // guards the steps “look, then write” of lifts and chores
 }
 
 // Setup registers modules, pages and background work.
 func Setup(bg context.Context, a *platform.App) error {
-	s := &service{a: a}
+	s := &service{a: a, mail: a.MailPrivate}
 	for _, m := range s.modules() {
 		if err := a.AddResource(m); err != nil {
 			return err

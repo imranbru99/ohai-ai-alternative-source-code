@@ -68,7 +68,7 @@ Ms Okafor`
 
 // Seed adds sample records for the demo.
 func Seed(a *platform.App, ws, owner int64) error {
-	s := &service{a: a}
+	s := &service{a: a, mail: a.MailPrivate}
 	_, _ = a.DB.Run("UPDATE workspaces SET name='The Harbour Street house' WHERE id=?", ws)
 	h := s.house(ws)
 	now := today(h)

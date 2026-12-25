@@ -329,7 +329,7 @@ func (s *service) tell(p Row, title, href, body string) {
 	s.a.Notify(p.I("user_id"), title, href)
 	if p.B("mail") {
 		if u, _ := s.a.DB.One("SELECT email FROM users WHERE id=? AND status='active'", p.I("user_id")); u != nil {
-			s.a.Mail(u.S("email"), title, body+"\n\n"+s.a.Cfg.BaseURL+href+"\n\nTo stop these messages, open People and switch off reminders by email.")
+			s.mail(u.S("email"), title, body+"\n\n"+s.a.Cfg.BaseURL+href+"\n\nTo stop these messages, open People and switch off reminders by email.")
 		}
 	}
 }
